@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="card shadow-sm p-4">
+        <h2 class="card-title text-center mb-4">Détails de la Demande #{{ demande.id }}</h2>
+        <div class="card-body">
+            <p><strong>Description :</strong> {{ demande.description }}</p>
+            <p><strong>Date de création :</strong> {{ demande.date_creation|date:"d M Y H:i" }}</p>
+            <p><strong>État :</strong> <span class="badge bg-secondary">{{ demande.etat.libelle }}</span></p>
+            <p><strong>Demandeur :</strong> 
+                {% if demande.demandeur %}
+                    {{ demande.demandeur.prenom }} {{ demande.demandeur.nom }}
+                {% else %}
+                    Non spécifié
+                {% endif %}
+            </p>
+            <p><strong>Équipement :</strong> 
+                {% if demande.equipement %}
+                    {{ demande.equipement.nom }} ({{ demande.equipement.numero_serie }})
+                {% else %}
+                    Non spécifié
+                {% endif %}
+            </p>
+            <p><strong>Technicien assigné :</strong> 
+                {% if demande.technicien_assigne %}
+                    {{ demande.technicien_assigne.prenom }} {{ demande.technicien_assigne.nom }}
+                {% else %}
+                    Non assigné
+                {% endif %}
+            </p>
+        </div>
+        <a href="{% url 'liste_demandes' %}" class="btn btn-secondary mt-3">Retour à la liste</a>
+    </div>
+{% endblock %}
